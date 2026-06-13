@@ -2,122 +2,149 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
-];
+import { Sun, Moon } from 'lucide-react';
+import { EASE_EXPO } from '@/lib/motion';
+import { useTheme } from '@/components/ui/ThemeProvider';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState('');
+  const { theme, toggle } = useTheme();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNav = (href: string) => {
+  const scrollTo = (id: string) => {
     setMenuOpen(false);
-    setActive(href);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'glass border-b border-white/5 shadow-lg shadow-black/30'
-            : 'bg-transparent'
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2, ease: EASE_EXPO }}
+        className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 h-14 flex items-center justify-between transition-colors duration-500 ${
+          scrolled ? 'bg-bg/90 backdrop-blur-md border-b border-[var(--border)]' : ''
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-mono text-cyan text-sm tracking-widest hover:opacity-70 transition-opacity"
-          >
-            <span className="text-muted">~/</span>rajshekar
-          </button>
+        {/* Logo */}
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="font-display font-bold text-sm tracking-[0.2em] uppercase text-text hover:text-accent transition-colors"
+        >
+          RS
+        </button>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNav(link.href)}
-                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-lg hover:text-cyan ${
-                  active === link.href ? 'text-cyan' : 'text-muted hover:text-text'
-                }`}
-              >
-                {link.label}
-                {active === link.href && (
-                  <motion.div
-                    layoutId="nav-indicator"
-                    className="absolute inset-0 bg-cyan/10 rounded-lg border border-cyan/20"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-              </button>
-            ))}
-          </nav>
-
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href="mailto:raj18p1723@gmail.com"
-              className="text-sm px-4 py-2 rounded-lg border border-cyan/30 text-cyan hover:bg-cyan/10 transition-all duration-200 font-medium"
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {['About', 'Work', 'Contact'].map((item) => (
+            <button
+              key={item}
+              onClick={() => scrollTo(item.toLowerCase())}
+              className="text-xs font-mono tracking-widest uppercase text-muted hover:text-text transition-colors link-underline"
             >
-              Hire Me
-            </a>
+              {item}
+            </button>
+          ))}
+        </nav>
+
+        {/* Right side: status + theme + CTA */}
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex items-center gap-2 text-xs font-mono text-muted">
+            <span className="dot-accent" />
+            Available
           </div>
 
-          {/* Mobile menu button */}
+          {/* Theme toggle */}
+          <button
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="w-8 h-8 flex items-center justify-center text-muted hover:text-text transition-colors border border-[var(--border)] hover:border-accent"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {theme === 'dark' ? (
+                <motion.span
+                  key="sun"
+                  initial={{ opacity: 0, rotate: -45, scale: 0.8 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.8 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Sun size={14} />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="moon"
+                  initial={{ opacity: 0, rotate: 45, scale: 0.8 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: -45, scale: 0.8 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Moon size={14} />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+
+          <a
+            href="mailto:raj18p1723@gmail.com"
+            className="text-xs font-mono tracking-widest uppercase px-4 py-2 border border-[var(--border)] text-text hover:border-accent hover:text-accent transition-all"
+          >
+            Hire Me
+          </a>
+        </div>
+
+        {/* Mobile: theme toggle + menu */}
+        <div className="flex md:hidden items-center gap-3">
+          <button
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="text-muted hover:text-text transition-colors"
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden text-muted hover:text-text transition-colors p-2"
+            className="text-xs font-mono tracking-widest uppercase text-muted hover:text-text transition-colors"
           >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </motion.header>
 
-      {/* Mobile menu */}
+      {/* Mobile full-screen menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-16 left-0 right-0 z-40 glass border-b border-white/5 md:hidden"
+            transition={{ duration: 0.3, ease: EASE_EXPO }}
+            className="fixed inset-0 z-40 bg-bg flex flex-col items-start justify-end p-8 pb-16 md:hidden"
           >
-            <nav className="flex flex-col p-4 gap-1">
-              {navLinks.map((link) => (
-                <button
-                  key={link.href}
-                  onClick={() => handleNav(link.href)}
-                  className="text-left px-4 py-3 text-sm text-muted hover:text-cyan hover:bg-cyan/5 rounded-lg transition-all"
+            <nav className="flex flex-col gap-6">
+              {['About', 'Work', 'Contact'].map((item, i) => (
+                <motion.button
+                  key={item}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.06, ease: EASE_EXPO }}
+                  onClick={() => scrollTo(item.toLowerCase())}
+                  className="text-4xl font-display font-bold text-text hover:text-accent transition-colors text-left"
                 >
-                  {link.label}
-                </button>
+                  {item}
+                </motion.button>
               ))}
               <a
                 href="mailto:raj18p1723@gmail.com"
-                className="mt-2 text-center px-4 py-3 rounded-lg border border-cyan/30 text-cyan hover:bg-cyan/10 transition-all text-sm font-medium"
+                className="mt-4 text-sm font-mono text-muted hover:text-accent transition-colors"
               >
-                Hire Me
+                raj18p1723@gmail.com
               </a>
             </nav>
           </motion.div>

@@ -1,180 +1,109 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Mail, Phone, MapPin, Copy, Check } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '@/components/ui/SocialIcons';
+import { Reveal, RevealFade } from '@/components/ui/Reveal';
 import { personalInfo } from '@/lib/data';
-import { fadeUp } from '@/lib/motion';
 
-function CopyButton({ text }: { text: string }) {
+export default function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const copy = () => {
-    navigator.clipboard.writeText(text).then(() => {
+  const copyEmail = () => {
+    navigator.clipboard.writeText(personalInfo.email).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
   };
 
   return (
-    <button
-      onClick={copy}
-      className="p-1.5 rounded-md hover:bg-white/5 transition-colors text-muted hover:text-cyan"
-      title="Copy to clipboard"
-    >
-      {copied ? <Check size={13} className="text-green" /> : <Copy size={13} />}
-    </button>
-  );
-}
+    <section id="contact" className="section-pad border-t border-[var(--border)]">
+      <div className="container-xl px-6 md:px-10">
 
-export default function Contact() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+        {/* Section label */}
+        <RevealFade delay={0}>
+          <div className="flex items-center gap-4 mb-16">
+            <span className="section-num">04</span>
+            <div className="h-px flex-1 max-w-16 bg-[var(--border)]" />
+            <span className="text-xs font-mono text-muted uppercase tracking-widest">Contact</span>
+          </div>
+        </RevealFade>
 
-  const contactLinks = [
-    {
-      label: 'Email',
-      value: personalInfo.email,
-      href: `mailto:${personalInfo.email}`,
-      icon: Mail,
-      color: '#22d3ee',
-      copyable: true,
-    },
-    {
-      label: 'LinkedIn',
-      value: 'linkedin.com/in/Rajshekar',
-      href: personalInfo.linkedin,
-      icon: LinkedInIcon,
-      color: '#60a5fa',
-      copyable: false,
-    },
-    {
-      label: 'GitHub',
-      value: 'github.com/Rajshekar',
-      href: personalInfo.github,
-      icon: GitHubIcon,
-      color: '#a78bfa',
-      copyable: false,
-    },
-    {
-      label: 'Phone',
-      value: personalInfo.phone,
-      href: `tel:${personalInfo.phone}`,
-      icon: Phone,
-      color: '#4ade80',
-      copyable: true,
-    },
-  ];
-
-  return (
-    <section id="contact" className="section-pad bg-surface/20 relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan/20 to-transparent" />
-
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan/3 rounded-full blur-3xl" />
-      </div>
-
-      <div className="max-w-4xl mx-auto" ref={ref}>
-        <motion.div
-          variants={fadeUp}
-          custom={0}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="flex items-center gap-3 mb-4"
-        >
-          <span className="text-cyan font-mono text-sm">05.</span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-text">Contact</h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent ml-4" />
-        </motion.div>
-
-        <motion.p
-          variants={fadeUp}
-          custom={1}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="text-muted text-lg mb-16 max-w-lg"
-        >
-          Open to interesting problems, collaboration, and conversations about distributed systems or AI.
-        </motion.p>
-
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          {/* Left: CTA */}
-          <motion.div
-            variants={fadeUp}
-            custom={2}
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
-          >
-            <h3 className="text-2xl font-display font-bold text-text mb-4">
-              Let&apos;s build something{' '}
-              <span className="text-gradient-cyan">remarkable</span>.
-            </h3>
-            <p className="text-muted leading-relaxed mb-8">
-              Whether you have a role, a project, or just want to talk architecture — my inbox
-              is always open. I respond within 24 hours.
-            </p>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-cyan text-bg font-semibold rounded-xl hover:bg-cyan/90 transition-all duration-200 shadow-lg shadow-cyan/20 hover:shadow-cyan/30 hover:-translate-y-0.5 text-sm pulse-glow"
-            >
-              <Mail size={16} />
-              Send me an email
-            </a>
-
-            <div className="flex items-center gap-2 mt-6 text-xs text-muted">
-              <MapPin size={12} />
-              <span>{personalInfo.location}</span>
-            </div>
-          </motion.div>
-
-          {/* Right: Contact links */}
-          <motion.div
-            variants={fadeUp}
-            custom={3}
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
-            className="space-y-3"
-          >
-            {contactLinks.map((link, i) => {
-              const Icon = link.icon;
-              return (
-                <motion.div
-                  key={link.label}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.3 + i * 0.1 }}
-                  className="glass rounded-xl p-4 border border-white/5 hover:border-white/10 transition-all group flex items-center justify-between"
-                >
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 flex-1 min-w-0"
-                  >
-                    <div
-                      className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 border"
-                      style={{
-                        backgroundColor: `${link.color}15`,
-                        borderColor: `${link.color}25`,
-                      }}
-                    >
-                      <Icon size={15} style={{ color: link.color }} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs text-muted mb-0.5">{link.label}</div>
-                      <div className="text-sm text-text font-medium truncate group-hover:text-cyan transition-colors">
-                        {link.value}
-                      </div>
-                    </div>
-                  </a>
-                  {link.copyable && <CopyButton text={link.value} />}
-                </motion.div>
-              );
-            })}
-          </motion.div>
+        {/* Big headline */}
+        <div className="space-y-1 mb-16">
+          {["Got an interesting", "problem? Let's talk."].map((line, i) => (
+            <Reveal key={i} delay={i * 0.12} className="pb-[0.2em]">
+              <h2
+                className="font-display font-extrabold uppercase leading-none text-text"
+                style={{ fontSize: 'clamp(2.5rem, 8vw, 8rem)' }}
+              >
+                {line}
+              </h2>
+            </Reveal>
+          ))}
         </div>
+
+        {/* Email link — huge */}
+        <RevealFade delay={0.3}>
+          <button
+            onClick={copyEmail}
+            className="group block mb-16"
+            data-cursor-grow
+          >
+            <div className="flex items-end gap-4">
+              <span
+                className="font-display font-bold text-accent link-underline leading-none"
+                style={{ fontSize: 'clamp(1rem, 3.5vw, 3rem)' }}
+              >
+                {copied ? 'Copied!' : personalInfo.email}
+              </span>
+              <span className="text-xs font-mono text-muted mb-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                {copied ? '✓' : 'click to copy'}
+              </span>
+            </div>
+          </button>
+        </RevealFade>
+
+        {/* Bottom row */}
+        <RevealFade delay={0.4}>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-8 border-t border-[var(--border)]">
+
+            {/* Social links */}
+            <div className="flex items-center gap-6">
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs font-mono text-muted hover:text-text transition-colors group"
+              >
+                <GitHubIcon size={14} />
+                <span className="link-underline">GitHub</span>
+                <ArrowUpRight size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs font-mono text-muted hover:text-text transition-colors group"
+              >
+                <LinkedInIcon size={14} />
+                <span className="link-underline">LinkedIn</span>
+                <ArrowUpRight size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </a>
+              <a
+                href={`tel:${personalInfo.phone}`}
+                className="text-xs font-mono text-muted hover:text-text transition-colors link-underline"
+              >
+                {personalInfo.phone}
+              </a>
+            </div>
+
+            {/* Location */}
+            <div className="text-xs font-mono text-muted">
+              {personalInfo.location}
+            </div>
+          </div>
+        </RevealFade>
       </div>
     </section>
   );

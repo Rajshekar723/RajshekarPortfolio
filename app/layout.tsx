@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
+import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import "./globals.css";
 
-const inter = Inter({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-syne",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -23,15 +25,16 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Rajshekar — Software Engineer",
   description:
-    "Software Engineer specializing in distributed systems, cloud-native architecture, and high-performance microservices. Currently at Thomson Reuters.",
+    "Software Engineer at Thomson Reuters. Distributed systems, cloud-native architecture, .NET Core microservices. Bengaluru, India.",
   keywords: [
+    "Rajshekar",
     "Software Engineer",
     "Distributed Systems",
     "Cloud-Native",
     ".NET Core",
     "Azure",
     "Kubernetes",
-    "React",
+    "Thomson Reuters",
     "Bengaluru",
   ],
   authors: [{ name: "Rajshekar" }],
@@ -51,9 +54,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-full">{children}</body>
+      <head>
+        {/* Anti-flash: set theme before React hydrates */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('portfolio-theme');document.documentElement.setAttribute('data-theme',t||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
+          }}
+        />
+      </head>
+      <body className="bg-bg text-text min-h-screen">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

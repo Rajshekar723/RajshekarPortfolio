@@ -5,8 +5,8 @@ export const personalInfo = {
   email: "raj18p1723@gmail.com",
   phone: "+91 6362643467",
   location: "Bengaluru, Karnataka, India",
-  linkedin: "https://linkedin.com/in/Rajshekar",
-  github: "https://github.com/Rajshekar",
+  linkedin: "https://www.linkedin.com/in/rajshekar-870a92223/",
+  github: "https://github.com/Rajshekar723",
   bio: "I build systems that scale. From event-driven microservices on AKS to Adobe enterprise plugins, I architect solutions that reduce latency, eliminate downtime, and ship to production with confidence. Currently shaping cloud-native infrastructure at Thomson Reuters.",
 };
 
@@ -105,7 +105,7 @@ export const projects = [
     gradient: "from-[#4c1d95] via-[#5b21b6] to-[#1e1b4b]",
     borderGlow: "rgba(139, 92, 246, 0.4)",
     year: "2022",
-    github: "https://github.com/Rajshekar",
+    github: "https://github.com/Rajshekar723",
     liveUrl: null,
     highlights: ["Smart contract development", "MetaMask wallet integration", "Decentralized transaction flow"],
     terminalLines: [
@@ -128,7 +128,7 @@ export const projects = [
     gradient: "from-[#064e3b] via-[#065f46] to-[#0c4a6e]",
     borderGlow: "rgba(16, 185, 129, 0.4)",
     year: "2024",
-    github: "https://github.com/Rajshekar",
+    github: "https://github.com/Rajshekar723",
     liveUrl: null,
     highlights: ["Semantic vector search", "Multi-document reasoning", "Source-grounded responses"],
     terminalLines: [
@@ -151,7 +151,7 @@ export const projects = [
     gradient: "from-[#78350f] via-[#92400e] to-[#1c1917]",
     borderGlow: "rgba(245, 158, 11, 0.4)",
     year: "2024",
-    github: "https://github.com/Rajshekar",
+    github: "https://github.com/Rajshekar723",
     liveUrl: null,
     highlights: ["Clean Architecture layers", "JWT + Refresh token rotation", "Redis session caching"],
     terminalLines: [
@@ -174,7 +174,7 @@ export const projects = [
     gradient: "from-[#0c4a6e] via-[#075985] to-[#0f172a]",
     borderGlow: "rgba(14, 165, 233, 0.4)",
     year: "2025",
-    github: "https://github.com/Rajshekar",
+    github: "$https://github.com/Rajshekar723",
     liveUrl: null,
     highlights: ["Real-time WebSocket metrics", "Pod health anomaly detection", "Azure Monitor integration"],
     terminalLines: [

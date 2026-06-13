@@ -273,7 +273,7 @@ export default function Projects() {
           className="mt-12 text-center"
         >
           <a
-            href="https://github.com/Rajshekar"
+            href="https://github.com/Rajshekar723"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass border border-white/10 text-muted hover:text-cyan hover:border-cyan/30 transition-all duration-200 text-sm font-medium group"
