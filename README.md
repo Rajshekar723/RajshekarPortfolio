@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajshekar — Personal Portfolio
 
-## Getting Started
+Personal portfolio website built with Next.js, showcasing my work as a Software Engineer at Thomson Reuters.
 
-First, run the development server:
+**Live site:** [rajshekar723.com](https://rajshekar723.com)
+
+---
+
+## Tech Stack
+
+| Layer | Tech |
+|---|---|
+| Framework | Next.js (App Router) |
+| Styling | Tailwind CSS v4 |
+| Animations | Framer Motion v12 |
+| Icons | Lucide React |
+| Language | TypeScript |
+| Deployment | Vercel |
+
+---
+
+## Sections
+
+- **Hero** — Intro with animated tagline and role
+- **About** — Background, philosophy, and metrics
+- **Experience** — Work history at Thomson Reuters & SafeSend
+- **Skills** — Tech stack by category
+- **Projects** — Kryptozon, NeuralDocs, SolidAuth API, CloudPulse
+- **Contact** — Email, GitHub, LinkedIn
+
+---
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+app/          → Next.js App Router (layout, page, globals)
+components/
+  layout/     → Navbar, Footer
+  sections/   → Hero, About, Experience, Skills, Projects, Contact, ...
+  ui/         → Reveal, Cursor, Noise, ThemeProvider, SocialIcons
+lib/
+  data.ts     → All content (personal info, experience, projects, skills)
+  motion.ts   → Shared animation constants
+public/       → Resume PDF, static assets
+```
 
-To learn more about Next.js, take a look at the following resources:
+All site content lives in `lib/data.ts` — edit there to update text, links, or projects.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: raj18p1723@gmail.com
+- GitHub: [github.com/Rajshekar723](https://github.com/Rajshekar723)
+- LinkedIn: [linkedin.com/in/rajshekar-870a92223](https://www.linkedin.com/in/rajshekar-870a92223/)
